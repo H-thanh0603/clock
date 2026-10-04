@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { csrfFetch } from "@/lib/api-client";
-import { site } from "@/data/site";
+import { USD_TO_VND } from "@/lib/pricing";
 import { mediaUrl } from "@/lib/media";
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -78,7 +78,7 @@ export default function Page() {
       slug: `bespoke-${movement}-${material}-${dial}`,
       name: `Bespoke Độc Bản — ${MOVEMENTS[movement].name} / ${MATERIALS[material].name}`,
       priceUsd: total,
-      priceVnd: total * site.usdToVnd,
+      priceVnd: total * USD_TO_VND,
       image: "/images/stitch/23_AB6AXuAy3J.jpg",
       strap: `Mặt số: ${DIALS[dial].name}${addonNames ? ` • ${addonNames}` : ""}`,
     });
