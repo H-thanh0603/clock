@@ -95,11 +95,7 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-          (npm run dev > /tmp/frontend.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -fsS http://localhost:3100/ && break
-            sleep 2
-          done
+          # FE dev do webServer trong playwright.config.ts tự khởi động.
       - name: Playwright e2e (checkout + a11y)
         run: npx playwright test
         env:
