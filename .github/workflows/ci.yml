@@ -33,6 +33,9 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      # prisma.config.ts đòi biến này khi generate; job này không kết nối DB.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -79,6 +82,7 @@ jobs:
         run: |
           cd backend
           npm ci
+          npx prisma generate
           npx prisma migrate deploy
           npm run seed
           npm run build
@@ -91,11 +95,7 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-          (npm run dev > /tmp/frontend.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -fsS http://localhost:3100/ && break
-            sleep 2
-          done
+          # FE dev do webServer trong playwright.config.ts tự khởi động.
       - name: Playwright e2e (checkout + a11y)
         run: npx playwright test
         env:
